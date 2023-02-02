@@ -1,6 +1,6 @@
-## how to make a jsonblocks project :3
+## how to make an m3we project :3
 
-1. inside master/testResources, download the folder titled `jsonblocks-mods`
+1. inside master/testResources, download the folder titled `m3we-mods`
 2. put that folder inside of your .minecraft folder
 3. edit the files to your heart's content!
 
