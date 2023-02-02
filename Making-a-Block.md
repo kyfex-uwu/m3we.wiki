@@ -14,5 +14,5 @@ Once you're satisfied with your block, click `File > Export > Export m3we Block`
 
 And that's all you need to know to create your own m3we block! If you want to customize it more, read the next section:
 
-##Modifying the JSON
+## Modifying the JSON
 i am so sleepy gn
