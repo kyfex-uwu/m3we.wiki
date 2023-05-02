@@ -1,3 +1,5 @@
+these docs are constantly under construction! if you have something you feel should be added, dont hesitate to open a feature request on github :3 (just the bug tracker)
+
 # Lua Changes
 - `require`, `load`, `loadfile`, and `dofile` have all been disabled
 - A new function `loadLib` has been added: it takes 1 parameter (path name relative to the m3we scripts folder, ex: "testScript.lua") and returns the object that the lua file returns
@@ -5,7 +7,9 @@
 - A new function `explore` has been added: it takes 1 parameter (any object), and displays all the properties of that object in chat
 
 # Datastore API
-The Datastore API is super simple: it's an empty table that can be read from or written to by any script. It is global and I think cross-world (but that should be changed), but it is not synced from server to client and vice-versa. That will be fixed soon
+The Datastore API is super simple: it's an empty table that can be read from or written to by any script. It is global and per-world, and there is a limitation: it can only contain strings, numbers, booleans, and other tables, and the keys can only be strings or numbers. (Also any references to the table will be lost when putting a table into the Datastore - just be careful of that)
+
+If you would like to edit the Datastore table outside of Minecraft, look inside your save (.minecraft/saves/your save/m3we_datastore.dat). it'll be an nbt file :3
 
 ### How to use:
 Just use it like a regular Lua table lol
