@@ -43,9 +43,17 @@ The Create API is your go-to whenever you need to create a new Minecraft object.
 - Create.itemStack({properties})  
 EX: `Create.itemStack({ item="diamond", count=10 })`
 
-Creates a new ItemStack. Valid properties are:
- - "item" - the id of the item. ex: "minecraft:air"
- - "count" - how many items should be in the stack. A number
+Creates a new ItemStack with the item and count specified. Count is optional, and defaults to 1.
+
+- Create.blockPos(x, y, z)  
+EX: `Create.blockPos(100,50,70)`
+
+Creates a block position (useful if you want to add a block to the world.)
+
+- Create.blockState(blockStateData)  
+EX: `Create.blockState({block="oak_log", properties={ axis="x" }})`
+
+Creates a block state (useful if you want to add a block to the world.)
 
 # Registry API
 The Registry API registers things that need to be used on both the client and the server.
