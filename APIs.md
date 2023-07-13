@@ -3,7 +3,7 @@ these docs are constantly under construction! if you have something you feel sho
 # Lua Changes
 - `require`, `load`, `loadfile`, and `dofile` have all been disabled
 - A new function `loadLib` has been added: it takes 1 parameter (path name relative to the m3we scripts folder, ex: "testScript.lua") and returns the object that the lua file returns
-- `print` prints to the Minecraft chat
+- `print` prints to the Minecraft chat (this shows the message to everyone, not just yourself!)
 - A new function `explore` has been added: it takes 1 parameter (any object), and displays all the properties of that object in chat
 
 # Datastore API
