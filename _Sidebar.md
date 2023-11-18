@@ -1,5 +1,9 @@
 Home
+
 APIs
+
+<details>
+  <summary>APIs</summary>
 - [Create API](url)
 - [Datastore API](url)
 - [Enums API](url)
@@ -9,3 +13,4 @@ APIs
 - [Redstone API](url)
 - [Registry API](url)
 - [Signals API](url)
+</details>
