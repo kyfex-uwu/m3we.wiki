@@ -1,4 +1,3 @@
 Welcome to the m3we wiki!
 
-we got NOTHING here
-so if u have questions, get rekt
+Currently undergoing construction, this might change around releases. Also gonna put this somewhere else soon, so there's better formatting
