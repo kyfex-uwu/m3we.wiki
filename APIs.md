@@ -71,7 +71,7 @@ Registers a GUI to be used later. The guiBehavior parameter is a table, with the
     - "hasPlayerInventory" - whether or not this GUI renders the player's inventory. If you use `Gui.playerInventory(x,y)` then this should be set to true. A boolean
  - "onClient" - a function that takes 1 parameter: the GUI object. This function is in charge of rendering the GUI on the client, and runs every frame. It should be written as follows:
 ```lua
-onClient = function(gui)
+onClient = function(gui, mouseX, mouseY)
   (code goes here)
 
 end
