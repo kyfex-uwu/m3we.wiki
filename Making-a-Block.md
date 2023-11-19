@@ -19,7 +19,7 @@ The Blockbench plugin outputs a JSON file, among other things, and this JSON fil
 
 All of these properties can be customized to be whatever you want, but there are a couple limits:
 - "sounds", "mapColor" and "drops" must be a valid enum value (otherwise, it'll revert to the default specified in the template block file)
-- If any property is set to a script function ("script:functioName") there must be a "script" property as well (this is not really forced, idk what happens if you dont have a script lol)
+- If any property is set to a script function ("script:functionName") there must be a "script" property as well (this is not really forced, idk what happens if you dont have a script lol)
 - Every blockstate in the "blockStates" property must have a "type" ("int", "boolean", or "enum") and additional properties:
   - "int": must have a "max", a "min", and a "default"
   - "boolean": must have a "default"
