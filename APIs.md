@@ -4,6 +4,7 @@ these docs are constantly under construction! if you have something you feel sho
 - `require`, `load`, `loadfile`, and `dofile` have all been disabled
 - A new function `loadLib` has been added: it takes 1 parameter (path name relative to the m3we scripts folder, ex: "testScript.lua") and returns the object that the lua file returns
 - `print` prints to the Minecraft chat
+- `consoleprint` prints to the Minecraft console
 - A new function `explore` has been added: it takes 1 parameter (any object), and displays all the properties of that object in chat
 - A new function `loadclass` has been added: it takes 1 parameter (the class name) and returns that class. Probably not useful unless you know what you're doing ;3
 
@@ -57,6 +58,18 @@ EX: `Create.blockState({block="oak_log", properties={ axis="x" }})`
 
 Creates a block state (useful if you want to add a block to the world.) (Passing in an Enum value here should work as well, but I haven't tested it)
 
+- Create.inventory(size)  
+EX: `Create.inventory(9)`
+
+Creates an inventory with the specified size.
+
+### Create.entity
+
+- Create.entity.item(world, x, y, z, stack, [vx, vy, vz])  
+EX: `Create.entity.item(world, 10, 70, 10, Create.itemStack({...}))`
+
+Spawns an item in the world with the specified x, y, and z (and optionally with the specified velocity).
+
 # Registry API
 The Registry API registers things that need to be used on both the client and the server.
 
@@ -92,11 +105,6 @@ end
 ```
 If onClient, onServer, or onClose are not defined, nothing bad will happen. Just make sure there is a register value with a slots property, even if the value of slots is 0. (actually i have no idea what im saying brb gotta check what happens here)
 
-- Registry.getGui(guiName)  
-EX: `Registry.getGui("test-gui")`
-
-Returns the GUI of the specified name, or nil if there isn't one. I don't actually think this function has a use case lol
-
 # GUI API
 
 The GUI API is the API that manages everything about GUIs: client-side, server-side, rendering, the whole thing.
@@ -122,6 +130,14 @@ Draws a GUI rectangle with the specified properties.
 EX: `Gui.slot(20, 20, 0)`
 
 Draws the GUI slot with the specified index at the specified position. Starts at 0 (tell me if i should change this)
+
+- Gui.drawImg(textureName, texWidth, texHeight, destX, destY, [srcX, srcY, srcW, srcH]) or  
+Gui.drawImg(textureName, texWidth, texHeight, destX, destY, destW, destH, [srcX, srcY, srcW, srcH])  
+EX: 
+  - `Gui.drawImg("minecraft:block/dirt", 16, 16, 2, 2)` draws dirt at the top left of the GUI
+  - `Gui.drawImg("minecraft:entity/blaze", 64, 32, 100, 100, 24, 24, 8, 8, 8, 8)` draws a blaze face near the bottom left of the GUI
+
+Draws from a texture at the specified position.
 
 - Gui.text(textToDraw, x, y)  
 EX: `Gui.text("Test GUI", 8, 6)`
@@ -185,19 +201,19 @@ EX: `Redstone.getEmittedPower(world, blockPos, Enums.Direction.UP)`
 
 Gets the power level emitted from this block in this direction.
 
-# Signals API (currently not working i think)
+# Signals API
 
 The Signals API lets you send messages from the client to the server and back.
 
 ### How to use
 
 - Signals.registerEvent(eventName, runOnClient, runOnServer)  
-EX: `Signals.registerEvent("ping", function(data) ... end, function(data) ... end)`
+EX: `Signals.registerEvent("kyfex_uwu.ping", function(data) ... end, function(data) ... end)`
 
-Registers these two functions to be run whenever a message is sent with the name `eventName`. For example, if you call this `Signals.send("ping", 4)` on the client, the server will run `runOnServer` with `data`=`4`.
+Registers these two functions to be run whenever a message is sent with the name `eventName`. For example, if you call this `Signals.send("ping", 4)` on the client, the server will run `runOnServer` with `data`=`4`. Consider prefixing your event with your Minecraft username, as to avoid signal conflicts.
 
 - Signals.send(name, data)  
-EX: `Signals.send("ping", 4)`
+EX: `Signals.send("kyfex_uwu.ping", 4)`
 
 Sends a signal to the other connection: if this is called on the client, it sends a signal to the server, and if called on the server, it sends a signal to the client.
 
