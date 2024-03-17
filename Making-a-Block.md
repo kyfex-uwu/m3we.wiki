@@ -18,16 +18,14 @@ And that's all you need to know to create your own m3we block! If you want to cu
 The Blockbench plugin outputs a JSON file, among other things, and this JSON file specifies the properties of the block. To see all possible properties you can put on your block, [click here to view the template block.](https://github.com/kyfex-uwu/m3we/blob/master/testResources/template-block.json)
 
 All of these properties can be customized to be whatever you want, but there are a couple limits:
-- "sounds", "mapColor" and "drops" must be a valid enum value (otherwise, it'll revert to the default specified in the template block file)
-- If any property is set to a script function ("script:functionName") there must be a "script" property as well (this is not really forced, idk what happens if you dont have a script lol)
+- "sounds" and "mapColor" must be a valid enum value (otherwise, it'll revert to the default specified in the template block file)
+- If any property is set to a script function ("script:functionName") there must be a "script" property as well (this is not really forced, idk what happens if you dont have a script lol probably crash)
 - Every blockstate in the "blockStates" property must have a "type" ("int", "boolean", or "enum") and additional properties:
   - "int": must have a "max", a "min", and a "default"
   - "boolean": must have a "default"
   - "enum": must have a "values", and the first value will be the default
 <details>
-  <summary>Enum Values</summary>
-  <details>
-    <summary>Sounds</summary>
+  <summary>Sounds</summary>
 (Custom sounds coming soon)
 
 WOOD
@@ -203,9 +201,9 @@ MUD
 MUD_BRICKS
 
 PACKED_MUD
-  </details>
-  <details>
-    <summary>Map Colors</summary>
+</details>
+<details>
+  <summary>Map Colors</summary>
 (Custom colors coming soon)
 
 CLEAR
@@ -331,169 +329,6 @@ DEEPSLATE_GRAY
 RAW_IRON_PINK
 
 LICHEN_GREEN
-  </details>
-  <details>
-    <summary>Drops</summary>
-(Custom drops coming soon)
-
-EMPTY
-
-SPAWN_BONUS_CHEST
-
-END_CITY_TREASURE_CHEST
-
-SIMPLE_DUNGEON_CHEST
-
-VILLAGE_WEAPONSMITH_CHEST
-
-VILLAGE_TOOLSMITH_CHEST
-
-VILLAGE_ARMORER_CHEST
-
-VILLAGE_CARTOGRAPHER_CHEST
-
-VILLAGE_MASON_CHEST
-
-VILLAGE_SHEPARD_CHEST
-
-VILLAGE_BUTCHER_CHEST
-
-VILLAGE_FLETCHER_CHEST
-
-VILLAGE_FISHER_CHEST
-
-VILLAGE_TANNERY_CHEST
-
-VILLAGE_TEMPLE_CHEST
-
-VILLAGE_DESERT_HOUSE_CHEST
-
-VILLAGE_PLAINS_CHEST
-
-VILLAGE_TAIGA_HOUSE_CHEST
-
-VILLAGE_SNOWY_HOUSE_CHEST
-
-VILLAGE_SAVANNA_HOUSE_CHEST
-
-ABANDONED_MINESHAFT_CHEST
-
-NETHER_BRIDGE_CHEST
-
-STRONGHOLD_LIBRARY_CHEST
-
-STRONGHOLD_CROSSING_CHEST
-
-STRONGHOLD_CORRIDOR_CHEST
-
-DESERT_PYRAMID_CHEST
-
-JUNGLE_TEMPLE_CHEST
-
-JUNGLE_TEMPLE_DISPENSER_CHEST
-
-IGLOO_CHEST_CHEST
-
-WOODLAND_MANSION_CHEST
-
-UNDERWATER_RUIN_SMALL_CHEST
-
-UNDERWATER_RUIN_BIG_CHEST
-
-BURIED_TREASURE_CHEST
-
-SHIPWRECK_MAP_CHEST
-
-SHIPWRECK_SUPPLY_CHEST
-
-SHIPWRECK_TREASURE_CHEST
-
-PILLAGER_OUTPOST_CHEST
-
-BASTION_TREASURE_CHEST
-
-BASTION_OTHER_CHEST
-
-BASTION_BRIDGE_CHEST
-
-BASTION_HOGLIN_STABLE_CHEST
-
-ANCIENT_CITY_CHEST
-
-ANCIENT_CITY_ICE_BOX_CHEST
-
-RUINED_PORTAL_CHEST
-
-WHITE_SHEEP_ENTITY
-
-ORANGE_SHEEP_ENTITY
-
-MAGENTA_SHEEP_ENTITY
-
-LIGHT_BLUE_SHEEP_ENTITY
-
-YELLOW_SHEEP_ENTITY
-
-LIME_SHEEP_ENTITY
-
-PINK_SHEEP_ENTITY
-
-GRAY_SHEEP_ENTITY
-
-LIGHT_GRAY_SHEEP_ENTITY
-
-CYAN_SHEEP_ENTITY
-
-PURPLE_SHEEP_ENTITY
-
-BLUE_SHEEP_ENTITY
-
-BROWN_SHEEP_ENTITY
-
-GREEN_SHEEP_ENTITY
-
-RED_SHEEP_ENTITY
-
-BLACK_SHEEP_ENTITY
-
-FISHING_GAMEPLAY
-
-FISHING_JUNK_GAMEPLAY
-
-FISHING_TREASURE_GAMEPLAY
-
-FISHING_FISH_GAMEPLAY
-
-CAT_MORNING_GIFT_GAMEPLAY
-
-HERO_OF_THE_VILLAGE_ARMORER_GIFT_GAMEPLAY
-
-HERO_OF_THE_VILLAGE_BUTCHER_GIFT_GAMEPLAY
-
-HERO_OF_THE_VILLAGE_CARTOGRAPHER_GIFT_GAMEPLAY
-
-HERO_OF_THE_VILLAGE_CLERIC_GIFT_GAMEPLAY
-
-HERO_OF_THE_VILLAGE_FARMER_GIFT_GAMEPLAY
-
-HERO_OF_THE_VILLAGE_FISHERMAN_GIFT_GAMEPLAY
-
-HERO_OF_THE_VILLAGE_FLETCHER_GIFT_GAMEPLAY
-
-HERO_OF_THE_VILLAGE_LEATHERWORKER_GIFT_GAMEPLAY
-
-HERO_OF_THE_VILLAGE_LIBRARIAN_GIFT_GAMEPLAY
-
-HERO_OF_THE_VILLAGE_MASON_GIFT_GAMEPLAY
-
-HERO_OF_THE_VILLAGE_SHEPHERD_GIFT_GAMEPLAY
-
-HERO_OF_THE_VILLAGE_TOOLSMITH_GIFT_GAMEPLAY
-
-HERO_OF_THE_VILLAGE_WEAPONSMITH_GIFT_GAMEPLAY
-
-PIGLIN_BARTERING_GAMEPLAY
-  </details>
 </details>
 
 Once you've edited the JSON to your liking, make sure to add some resource files as well; they work just like a resource pack, but they go in the `config/m3we/resources` folder instead. Make sure to add an item file as well, the template for that can be found [here.](https://github.com/kyfex-uwu/m3we/blob/master/testResources/template-item.json) And you're all set!
