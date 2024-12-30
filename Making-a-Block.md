@@ -15,7 +15,7 @@ Once you're satisfied with your block, click `File > Export > Export m3we Block`
 And that's all you need to know to create your own m3we block! If you want to customize it more, read the next section:
 
 ## Modifying the JSON
-The Blockbench plugin outputs a JSON file, among other things, and this JSON file specifies the properties of the block. To see all possible properties you can put on your block, [click here to view the template block.](https://github.com/kyfex-uwu/m3we/blob/master/testResources/template-block.json)
+The Blockbench plugin outputs a JSON file, among other things, and this JSON file specifies the properties of the block. To see all possible properties you can put on your block, [click here to view the template block.](https://github.com/kyfex-uwu/m3we/blob/master/example-resources/m3we-mods/blocks/template-block.json)
 
 All of these properties can be customized to be whatever you want, but there are a couple limits:
 - "sounds" and "mapColor" must be a valid enum value (otherwise, it'll revert to the default specified in the template block file)
@@ -331,4 +331,4 @@ RAW_IRON_PINK
 LICHEN_GREEN
 </details>
 
-Once you've edited the JSON to your liking, make sure to add some resource files as well; they work just like a resource pack, but they go in the `config/m3we/resources` folder instead. Make sure to add an item file as well, the template for that can be found [here.](https://github.com/kyfex-uwu/m3we/blob/master/testResources/template-item.json) And you're all set!
+Once you've edited the JSON to your liking, make sure to add some resource files as well; they work just like a resource pack, but they go in the `config/m3we/resources` folder instead. Make sure to add an item file as well, the template for that can be found [here.](https://github.com/kyfex-uwu/m3we/blob/master/example-resources/m3we-mods/items/template-item.json) And you're all set!
