@@ -71,39 +71,12 @@ EX: `Create.entity.item(world, 10, 70, 10, Create.itemStack({...}))`
 Spawns an item in the world with the specified x, y, and z (and optionally with the specified velocity).
 
 # Registry API
-The Registry API registers things that need to be used on both the client and the server.
+The Registry API is a table containing anything that has been registered in the game, like blocks, items, potions, villager professions, cat variants, and more.
 
 ### How to use:
 
-- Registry.registerGui(guiName, guiBehavior)  
-EX: `Registry.registerGui("test-gui",{properties})`
-
-Registers a GUI to be used later. The guiBehavior parameter is a table, with the following properties:
- - "register" - a table with the following properties:
-    - "slots" - how many slots this custom GUI has
-    - "hasPlayerInventory" - whether or not this GUI renders the player's inventory. If you use `Gui.playerInventory(x,y)` then this should be set to true. A boolean
- - "onClient" - a function that takes 1 parameter: the GUI object. This function is in charge of rendering the GUI on the client, and runs every frame. It should be written as follows:
-```lua
-onClient = function(gui, mouseX, mouseY)
-  (code goes here)
-
-end
-```
- - "onServer" - a function that takes 1 parameter: the GUI object. This function is in charge of handling things on the server side, and only runs whenever the GUI gets updated. (when an item is moved or a button is pressed) It should be written as follows:
-```lua
-onServer = function(gui)
-  (code goes here)
-
-end
-```
- - "onClose" - a function that takes 2 parameters: this GUI object and the player who is closing the inventory. This function runs when the GUI is closed. It should be written as follows:
-```lua
-onClose = function(gui, player)
-  (code goes here)
-
-end
-```
-If onClient, onServer, or onClose are not defined, nothing bad will happen. Just make sure there is a register value with a slots property, even if the value of slots is 0. (actually i have no idea what im saying brb gotta check what happens here)
+Registry["minecraft:fluid"]["minecraft:"lava"]
+or similar
 
 # GUI API
 
@@ -159,6 +132,36 @@ EX: `Gui.doInWorld(function(world, pos) ... end)`
 
 Executes the function in the specified world at the specified position. This is generally the world and position of the block that called this function.
 
+- Gui.register(guiName, guiBehavior)  
+EX: `Gui.register("test-gui",{properties})`
+
+Registers a GUI to be used later. The guiBehavior parameter is a table, with the following properties:
+ - "register" - a table with the following properties:
+    - "slots" - how many slots this custom GUI has
+    - "hasPlayerInventory" - whether or not this GUI renders the player's inventory. If you use `Gui.playerInventory(x,y)` then this should be set to true. A boolean
+ - "onClient" - a function that takes 1 parameter: the GUI object. This function is in charge of rendering the GUI on the client, and runs every frame. It should be written as follows:
+```lua
+onClient = function(gui, mouseX, mouseY)
+  (code goes here)
+
+end
+```
+ - "onServer" - a function that takes 1 parameter: the GUI object. This function is in charge of handling things on the server side, and only runs whenever the GUI gets updated. (when an item is moved or a button is pressed) It should be written as follows:
+```lua
+onServer = function(gui)
+  (code goes here)
+
+end
+```
+ - "onClose" - a function that takes 2 parameters: this GUI object and the player who is closing the inventory. This function runs when the GUI is closed. It should be written as follows:
+```lua
+onClose = function(gui, player)
+  (code goes here)
+
+end
+```
+If onClient, onServer, or onClose are not defined, nothing bad will happen. Just make sure there is a register value with a slots property, even if the value of slots is 0.
+
 # Enums API
 
 The Enums API is simply a table of useful enums. For example, if you want to check if the player clicked a block with their offhand, you could say `hand == Enums.OFF_HAND`.
@@ -201,16 +204,16 @@ EX: `Redstone.getEmittedPower(world, blockPos, Enums.Direction.UP)`
 
 Gets the power level emitted from this block in this direction.
 
-# Signals API
+# Signals API [WIP]
 
-The Signals API lets you send messages from the client to the server and back.
+The Signals API lets you send messages from the client to the server and back. (not sure if this works rn though)
 
 ### How to use
 
 - Signals.registerEvent(eventName, runOnClient, runOnServer)  
 EX: `Signals.registerEvent("kyfex_uwu.ping", function(data) ... end, function(data) ... end)`
 
-Registers these two functions to be run whenever a message is sent with the name `eventName`. For example, if you call this `Signals.send("ping", 4)` on the client, the server will run `runOnServer` with `data`=`4`. Consider prefixing your event with your Minecraft username, as to avoid signal conflicts.
+Registers these two functions to be run whenever a message is sent with the name `eventName`. For example, if you call this `Signals.send("kyfex_uwu.ping", 4)` on the client, the server will run `runOnServer` with `data`=`4`. Consider prefixing your event with your Minecraft username, as to avoid signal conflicts.
 
 - Signals.send(name, data)  
 EX: `Signals.send("kyfex_uwu.ping", 4)`
