@@ -204,7 +204,7 @@ EX: `Redstone.getEmittedPower(world, blockPos, Enums.Direction.UP)`
 
 Gets the power level emitted from this block in this direction.
 
-# Signals API [WIP]
+# Signals API
 
 The Signals API lets you send messages from the client to the server and back. (not sure if this works rn though)
 
